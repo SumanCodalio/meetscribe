@@ -10,9 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_06_15_215501) do
+ActiveRecord::Schema[8.0].define(version: 2026_06_15_215627) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "action_items", force: :cascade do |t|
+    t.string "description", null: false
+    t.datetime "due_date"
+    t.string "status"
+    t.bigint "meeting_id", null: false
+    t.bigint "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["meeting_id"], name: "index_action_items_on_meeting_id"
+    t.index ["user_id"], name: "index_action_items_on_user_id"
+  end
 
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
@@ -73,6 +85,27 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_15_215501) do
     t.index ["reset_password_token"], name: "index_admin_users_on_reset_password_token", unique: true
   end
 
+  create_table "calendar_integrations", force: :cascade do |t|
+    t.string "provider", null: false
+    t.string "access_token"
+    t.string "refresh_token"
+    t.datetime "expires_at"
+    t.bigint "organization_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id"], name: "index_calendar_integrations_on_organization_id"
+    t.index ["user_id"], name: "index_calendar_integrations_on_user_id"
+  end
+
+  create_table "decisions", force: :cascade do |t|
+    t.string "description", null: false
+    t.bigint "meeting_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["meeting_id"], name: "index_decisions_on_meeting_id"
+  end
+
   create_table "friendly_id_slugs", force: :cascade do |t|
     t.string "slug", null: false
     t.integer "sluggable_id", null: false
@@ -83,6 +116,31 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_15_215501) do
     t.index ["slug", "sluggable_type"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type"
     t.index ["sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_id"
     t.index ["sluggable_type"], name: "index_friendly_id_slugs_on_sluggable_type"
+  end
+
+  create_table "meeting_participants", force: :cascade do |t|
+    t.string "name"
+    t.string "email", null: false
+    t.string "role"
+    t.bigint "meeting_id", null: false
+    t.bigint "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["meeting_id"], name: "index_meeting_participants_on_meeting_id"
+    t.index ["user_id"], name: "index_meeting_participants_on_user_id"
+  end
+
+  create_table "meetings", force: :cascade do |t|
+    t.string "title", null: false
+    t.datetime "start_time"
+    t.datetime "end_time"
+    t.string "event_identifier"
+    t.string "status"
+    t.string "transcription_language"
+    t.bigint "organization_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id"], name: "index_meetings_on_organization_id"
   end
 
   create_table "notifications", force: :cascade do |t|
@@ -279,6 +337,27 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_15_215501) do
     t.index ["target_type", "target_id"], name: "index_subscriptions_on_target"
   end
 
+  create_table "summaries", force: :cascade do |t|
+    t.text "content", null: false
+    t.bigint "meeting_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["meeting_id"], name: "index_summaries_on_meeting_id"
+  end
+
+  create_table "transcripts", force: :cascade do |t|
+    t.text "content", null: false
+    t.text "original_content"
+    t.string "speaker_name"
+    t.datetime "start_timestamp"
+    t.datetime "end_timestamp"
+    t.boolean "is_corrected", default: false
+    t.bigint "meeting_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["meeting_id"], name: "index_transcripts_on_meeting_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "provider", default: "email", null: false
     t.string "uid", default: "", null: false
@@ -339,14 +418,24 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_15_215501) do
     t.index ["user_id"], name: "index_users_roles_on_user_id"
   end
 
+  add_foreign_key "action_items", "meetings"
+  add_foreign_key "action_items", "users"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "calendar_integrations", "organizations"
+  add_foreign_key "calendar_integrations", "users"
+  add_foreign_key "decisions", "meetings"
+  add_foreign_key "meeting_participants", "meetings"
+  add_foreign_key "meeting_participants", "users"
+  add_foreign_key "meetings", "organizations"
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_claimed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_failed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "summaries", "meetings"
+  add_foreign_key "transcripts", "meetings"
   add_foreign_key "users_role_invites", "organizations"
   add_foreign_key "users_role_invites", "roles"
   add_foreign_key "users_roles", "organizations"

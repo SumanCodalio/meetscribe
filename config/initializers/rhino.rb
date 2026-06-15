@@ -21,5 +21,12 @@ Rhino.setup do |config|
 
   # The list of resources exposed in the API
   config.resources += [ "User", "Account" ]
-  config.resources += ["Organization", "UsersRole", "Role", "UsersRoleInvite"]
+  config.resources += [ "Organization", "UsersRole", "Role", "UsersRoleInvite" ]
+  config.resources += [ "Meeting" ]
+  config.resources += [ "MeetingParticipant" ]
+  config.resources += [ "Transcript" ]
+  config.resources += [ "ActionItem" ]
+  config.resources += [ "Summary" ]
+  config.resources += [ "Decision" ]
+  config.resources += [ "CalendarIntegration" ]
 end
