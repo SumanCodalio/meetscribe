@@ -6,4 +6,7 @@ class User < Rhino::User
   has_many :users_roles, dependent: :destroy
   has_many :organizations, through: :users_roles
   has_many :roles, through: :users_roles
+  has_many :notifications, dependent: :destroy
+  has_one :notification_preference, dependent: :destroy
+  has_many :calendar_integrations, dependent: :destroy
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_06_15_215627) do
+ActiveRecord::Schema[8.0].define(version: 2026_06_15_220511) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -140,7 +140,20 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_15_215627) do
     t.bigint "organization_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
     t.index ["organization_id"], name: "index_meetings_on_organization_id"
+    t.index ["user_id"], name: "index_meetings_on_user_id"
+  end
+
+  create_table "notification_preferences", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "organization_id", null: false
+    t.boolean "email_enabled", default: true, null: false
+    t.boolean "push_enabled", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id"], name: "index_notification_preferences_on_organization_id"
+    t.index ["user_id"], name: "index_notification_preferences_on_user_id"
   end
 
   create_table "notifications", force: :cascade do |t|
@@ -345,6 +358,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_15_215627) do
     t.index ["meeting_id"], name: "index_summaries_on_meeting_id"
   end
 
+  create_table "transcript_segments", force: :cascade do |t|
+    t.bigint "meeting_id", null: false
+    t.string "speaker", null: false
+    t.text "text", null: false
+    t.integer "timestamp", null: false
+    t.boolean "is_corrected", default: false, null: false
+    t.text "original_text"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["meeting_id"], name: "index_transcript_segments_on_meeting_id"
+  end
+
   create_table "transcripts", force: :cascade do |t|
     t.text "content", null: false
     t.text "original_content"
@@ -356,6 +381,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_15_215627) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["meeting_id"], name: "index_transcripts_on_meeting_id"
+  end
+
+  create_table "user_notifications", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "organization_id", null: false
+    t.string "title", null: false
+    t.text "message", null: false
+    t.boolean "is_read", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id"], name: "index_user_notifications_on_organization_id"
+    t.index ["user_id"], name: "index_user_notifications_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -428,6 +465,9 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_15_215627) do
   add_foreign_key "meeting_participants", "meetings"
   add_foreign_key "meeting_participants", "users"
   add_foreign_key "meetings", "organizations"
+  add_foreign_key "meetings", "users"
+  add_foreign_key "notification_preferences", "organizations"
+  add_foreign_key "notification_preferences", "users"
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_claimed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_failed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
@@ -435,7 +475,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_15_215627) do
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "summaries", "meetings"
+  add_foreign_key "transcript_segments", "meetings"
   add_foreign_key "transcripts", "meetings"
+  add_foreign_key "user_notifications", "organizations"
+  add_foreign_key "user_notifications", "users"
   add_foreign_key "users_role_invites", "organizations"
   add_foreign_key "users_role_invites", "roles"
   add_foreign_key "users_roles", "organizations"

@@ -1,0 +1,41 @@
+model: Summary
+slug: summaries
+table: summaries
+
+options:
+  belongs_to_organization: false
+
+columns:
+  meeting_id:
+    type: foreignId
+    foreign_model: Meeting
+    nullable: false
+    index: true
+  content:
+    type: text
+    nullable: false
+  key_points:
+    type: json
+    nullable: true
+  decisions:
+    type: json
+    nullable: true
+  action_items:
+    type: json
+    nullable: true
+
+relationships:
+  - type: belongsTo
+    model: Meeting
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"
+  member:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"

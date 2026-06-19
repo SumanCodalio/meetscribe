@@ -25,8 +25,11 @@ Rhino.setup do |config|
   config.resources += [ "Meeting" ]
   config.resources += [ "MeetingParticipant" ]
   config.resources += [ "Transcript" ]
+  config.resources += [ "TranscriptSegment" ]
   config.resources += [ "ActionItem" ]
   config.resources += [ "Summary" ]
   config.resources += [ "Decision" ]
   config.resources += [ "CalendarIntegration" ]
+  config.resources += [ "Notification" ]
+  config.resources += [ "NotificationPreference" ]
 end

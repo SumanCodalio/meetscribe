@@ -1,0 +1,51 @@
+model: ActionItem
+slug: action_items
+table: action_items
+
+options:
+  belongs_to_organization: false
+  pagination: true
+  per_page: 50
+
+columns:
+  meeting_id:
+    type: foreignId
+    foreign_model: Meeting
+    nullable: false
+    index: true
+  assignee_id:
+    type: foreignId
+    foreign_model: User
+    nullable: true
+    index: true
+  description:
+    type: string
+    nullable: false
+    searchable: true
+  due_date:
+    type: date
+    nullable: true
+    filterable: true
+    sortable: true
+  status:
+    type: string
+    default: "pending"
+    filterable: true
+
+relationships:
+  - type: belongsTo
+    model: Meeting
+  - type: belongsTo
+    model: User
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"
+  member:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"

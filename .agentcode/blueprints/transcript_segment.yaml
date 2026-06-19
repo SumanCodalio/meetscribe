@@ -1,0 +1,51 @@
+model: TranscriptSegment
+slug: transcript_segments
+table: transcript_segments
+
+options:
+  belongs_to_organization: false
+  pagination: true
+  per_page: 100
+
+columns:
+  meeting_id:
+    type: foreignId
+    foreign_model: Meeting
+    nullable: false
+    index: true
+  speaker:
+    type: string
+    nullable: false
+    filterable: true
+    searchable: true
+  text:
+    type: text
+    nullable: false
+    searchable: true
+  timestamp:
+    type: integer
+    nullable: false
+    sortable: true
+  is_corrected:
+    type: boolean
+    default: false
+    filterable: true
+  original_text:
+    type: text
+    nullable: true
+
+relationships:
+  - type: belongsTo
+    model: Meeting
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"
+  member:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"

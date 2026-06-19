@@ -1,0 +1,37 @@
+model: NotificationPreference
+slug: notification_preferences
+table: notification_preferences
+
+options:
+  belongs_to_organization: true
+
+columns:
+  user_id:
+    type: foreignId
+    foreign_model: User
+    nullable: false
+    index: true
+  email_enabled:
+    type: boolean
+    default: true
+  push_enabled:
+    type: boolean
+    default: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: User
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"
+  member:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"

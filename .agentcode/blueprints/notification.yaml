@@ -1,0 +1,43 @@
+model: Notification
+slug: notifications
+table: notifications
+
+options:
+  belongs_to_organization: true
+  pagination: true
+  per_page: 50
+
+columns:
+  user_id:
+    type: foreignId
+    foreign_model: User
+    nullable: false
+    index: true
+  title:
+    type: string
+    nullable: false
+  message:
+    type: text
+    nullable: false
+  is_read:
+    type: boolean
+    default: false
+    filterable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: User
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"
+  member:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"

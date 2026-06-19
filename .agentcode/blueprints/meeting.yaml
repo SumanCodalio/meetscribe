@@ -1,0 +1,62 @@
+model: Meeting
+slug: meetings
+table: meetings
+
+options:
+  belongs_to_organization: true
+  soft_deletes: true
+  pagination: true
+  per_page: 25
+
+columns:
+  title:
+    type: string
+    nullable: false
+    filterable: true
+    sortable: true
+    searchable: true
+  scheduled_at:
+    type: datetime
+    nullable: false
+    filterable: true
+    sortable: true
+  duration:
+    type: integer
+    nullable: true
+  status:
+    type: string
+    default: "scheduled"
+    filterable: true
+  video_url:
+    type: string
+    nullable: true
+  audio_url:
+    type: string
+    nullable: true
+  language:
+    type: string
+    default: "en"
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: hasMany
+    model: TranscriptSegment
+  - type: hasOne
+    model: Summary
+  - type: hasMany
+    model: ActionItem
+  - type: hasMany
+    model: Decision
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy, trashed, restore, forceDelete]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"
+  member:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"

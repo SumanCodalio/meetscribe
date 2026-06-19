@@ -824,11 +824,28 @@ const api = {
                 "$ref": "#/components/schemas/organization"
               }
             ]
+          },
+          "user": {
+            "x-rhino-attribute": {
+              "name": "user",
+              "readableName": "User",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "type": "reference",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/user"
+              }
+            ]
           }
         },
         "required": [
           "title",
-          "organization"
+          "organization",
+          "user"
         ]
       },
       "meeting_participant": {
@@ -1096,6 +1113,140 @@ const api = {
         },
         "required": [
           "content",
+          "meeting"
+        ]
+      },
+      "transcript_segment": {
+        "x-rhino-model": {
+          "model": "transcript_segment",
+          "modelPlural": "transcript_segments",
+          "name": "transcriptSegment",
+          "pluralName": "transcriptSegments",
+          "readableName": "Transcript segment",
+          "pluralReadableName": "Transcript segments",
+          "ownedBy": "meeting",
+          "singular": false,
+          "path": "/api/transcript_segments",
+          "searchable": false
+        },
+        "type": "object",
+        "properties": {
+          "id": {
+            "x-rhino-attribute": {
+              "name": "id",
+              "readableName": "Id",
+              "readable": true,
+              "creatable": false,
+              "updatable": false
+            },
+            "readOnly": true,
+            "nullable": false,
+            "type": "identifier"
+          },
+          "speaker": {
+            "x-rhino-attribute": {
+              "name": "speaker",
+              "readableName": "Speaker",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "type": "string"
+          },
+          "text": {
+            "x-rhino-attribute": {
+              "name": "text",
+              "readableName": "Text",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "type": "text"
+          },
+          "timestamp": {
+            "x-rhino-attribute": {
+              "name": "timestamp",
+              "readableName": "Timestamp",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "type": "integer"
+          },
+          "is_corrected": {
+            "x-rhino-attribute": {
+              "name": "is_corrected",
+              "readableName": "Is Corrected",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "default": false,
+            "type": "boolean"
+          },
+          "original_text": {
+            "x-rhino-attribute": {
+              "name": "original_text",
+              "readableName": "Original Text",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": true,
+            "type": "text"
+          },
+          "created_at": {
+            "x-rhino-attribute": {
+              "name": "created_at",
+              "readableName": "Created At",
+              "readable": true,
+              "creatable": false,
+              "updatable": false
+            },
+            "readOnly": true,
+            "nullable": false,
+            "type": "string",
+            "format": "datetime"
+          },
+          "updated_at": {
+            "x-rhino-attribute": {
+              "name": "updated_at",
+              "readableName": "Updated At",
+              "readable": true,
+              "creatable": false,
+              "updatable": false
+            },
+            "readOnly": true,
+            "nullable": false,
+            "type": "string",
+            "format": "datetime"
+          },
+          "meeting": {
+            "x-rhino-attribute": {
+              "name": "meeting",
+              "readableName": "Meeting",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "type": "reference",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/meeting"
+              }
+            ]
+          }
+        },
+        "required": [
+          "speaker",
+          "text",
+          "timestamp",
+          "is_corrected",
           "meeting"
         ]
       },
@@ -1529,6 +1680,251 @@ const api = {
         },
         "required": [
           "provider",
+          "organization",
+          "user"
+        ]
+      },
+      "notification": {
+        "x-rhino-model": {
+          "model": "notification",
+          "modelPlural": "notifications",
+          "name": "notification",
+          "pluralName": "notifications",
+          "readableName": "Notification",
+          "pluralReadableName": "Notifications",
+          "ownedBy": "organization",
+          "singular": false,
+          "path": "/api/notifications",
+          "searchable": false
+        },
+        "type": "object",
+        "properties": {
+          "id": {
+            "x-rhino-attribute": {
+              "name": "id",
+              "readableName": "Id",
+              "readable": true,
+              "creatable": false,
+              "updatable": false
+            },
+            "readOnly": true,
+            "nullable": false,
+            "type": "identifier"
+          },
+          "title": {
+            "x-rhino-attribute": {
+              "name": "title",
+              "readableName": "Title",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "type": "string"
+          },
+          "message": {
+            "x-rhino-attribute": {
+              "name": "message",
+              "readableName": "Message",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "type": "text"
+          },
+          "is_read": {
+            "x-rhino-attribute": {
+              "name": "is_read",
+              "readableName": "Is Read",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "default": false,
+            "type": "boolean"
+          },
+          "created_at": {
+            "x-rhino-attribute": {
+              "name": "created_at",
+              "readableName": "Created At",
+              "readable": true,
+              "creatable": false,
+              "updatable": false
+            },
+            "readOnly": true,
+            "nullable": false,
+            "type": "string",
+            "format": "datetime"
+          },
+          "updated_at": {
+            "x-rhino-attribute": {
+              "name": "updated_at",
+              "readableName": "Updated At",
+              "readable": true,
+              "creatable": false,
+              "updatable": false
+            },
+            "readOnly": true,
+            "nullable": false,
+            "type": "string",
+            "format": "datetime"
+          },
+          "organization": {
+            "x-rhino-attribute": {
+              "name": "organization",
+              "readableName": "Organization",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "type": "reference",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/organization"
+              }
+            ]
+          },
+          "user": {
+            "x-rhino-attribute": {
+              "name": "user",
+              "readableName": "User",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "type": "reference",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/user"
+              }
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "message",
+          "is_read",
+          "organization",
+          "user"
+        ]
+      },
+      "notification_preference": {
+        "x-rhino-model": {
+          "model": "notification_preference",
+          "modelPlural": "notification_preferences",
+          "name": "notificationPreference",
+          "pluralName": "notificationPreferences",
+          "readableName": "Notification preference",
+          "pluralReadableName": "Notification preferences",
+          "ownedBy": "organization",
+          "singular": false,
+          "path": "/api/notification_preferences",
+          "searchable": false
+        },
+        "type": "object",
+        "properties": {
+          "id": {
+            "x-rhino-attribute": {
+              "name": "id",
+              "readableName": "Id",
+              "readable": true,
+              "creatable": false,
+              "updatable": false
+            },
+            "readOnly": true,
+            "nullable": false,
+            "type": "identifier"
+          },
+          "email_enabled": {
+            "x-rhino-attribute": {
+              "name": "email_enabled",
+              "readableName": "Email Enabled",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "default": true,
+            "type": "boolean"
+          },
+          "push_enabled": {
+            "x-rhino-attribute": {
+              "name": "push_enabled",
+              "readableName": "Push Enabled",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "default": true,
+            "type": "boolean"
+          },
+          "created_at": {
+            "x-rhino-attribute": {
+              "name": "created_at",
+              "readableName": "Created At",
+              "readable": true,
+              "creatable": false,
+              "updatable": false
+            },
+            "readOnly": true,
+            "nullable": false,
+            "type": "string",
+            "format": "datetime"
+          },
+          "updated_at": {
+            "x-rhino-attribute": {
+              "name": "updated_at",
+              "readableName": "Updated At",
+              "readable": true,
+              "creatable": false,
+              "updatable": false
+            },
+            "readOnly": true,
+            "nullable": false,
+            "type": "string",
+            "format": "datetime"
+          },
+          "organization": {
+            "x-rhino-attribute": {
+              "name": "organization",
+              "readableName": "Organization",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "type": "reference",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/organization"
+              }
+            ]
+          },
+          "user": {
+            "x-rhino-attribute": {
+              "name": "user",
+              "readableName": "User",
+              "readable": true,
+              "creatable": true,
+              "updatable": true
+            },
+            "nullable": false,
+            "type": "reference",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/user"
+              }
+            ]
+          }
+        },
+        "required": [
+          "email_enabled",
+          "push_enabled",
           "organization",
           "user"
         ]
@@ -3932,6 +4328,278 @@ const api = {
         ]
       }
     },
+    "/api/transcript_segments": {
+      "get": {
+        "operationId": "transcript_segment-index",
+        "parameters": [
+
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/transcript_segment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "transcript_segment"
+        ]
+      },
+      "post": {
+        "operationId": "transcript_segment-create",
+        "parameters": [
+
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/transcript_segment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "transcript_segment"
+        ]
+      }
+    },
+    "/api/transcript_segments/:id": {
+      "get": {
+        "operationId": "transcript_segment-show",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/transcript_segment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "transcript_segment"
+        ]
+      },
+      "patch": {
+        "operationId": "transcript_segment-update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/transcript_segment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "transcript_segment"
+        ]
+      },
+      "put": {
+        "operationId": "transcript_segment-update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/transcript_segment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "transcript_segment"
+        ]
+      },
+      "delete": {
+        "operationId": "transcript_segment-destroy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/transcript_segment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "transcript_segment"
+        ]
+      }
+    },
     "/api/action_items": {
       "get": {
         "operationId": "action_item-index",
@@ -5017,6 +5685,550 @@ const api = {
         },
         "tags": [
           "calendar_integration"
+        ]
+      }
+    },
+    "/api/notifications": {
+      "get": {
+        "operationId": "notification-index",
+        "parameters": [
+
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/notification"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "notification"
+        ]
+      },
+      "post": {
+        "operationId": "notification-create",
+        "parameters": [
+
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/notification"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "notification"
+        ]
+      }
+    },
+    "/api/notifications/:id": {
+      "get": {
+        "operationId": "notification-show",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/notification"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "notification"
+        ]
+      },
+      "patch": {
+        "operationId": "notification-update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/notification"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "notification"
+        ]
+      },
+      "put": {
+        "operationId": "notification-update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/notification"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "notification"
+        ]
+      },
+      "delete": {
+        "operationId": "notification-destroy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/notification"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "notification"
+        ]
+      }
+    },
+    "/api/notification_preferences": {
+      "get": {
+        "operationId": "notification_preference-index",
+        "parameters": [
+
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/notification_preference"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "notification_preference"
+        ]
+      },
+      "post": {
+        "operationId": "notification_preference-create",
+        "parameters": [
+
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/notification_preference"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "notification_preference"
+        ]
+      }
+    },
+    "/api/notification_preferences/:id": {
+      "get": {
+        "operationId": "notification_preference-show",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/notification_preference"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "notification_preference"
+        ]
+      },
+      "patch": {
+        "operationId": "notification_preference-update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/notification_preference"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "notification_preference"
+        ]
+      },
+      "put": {
+        "operationId": "notification_preference-update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/notification_preference"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "notification_preference"
+        ]
+      },
+      "delete": {
+        "operationId": "notification_preference-destroy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/notification_preference"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+              }
+            }
+          }
+        },
+        "tags": [
+          "notification_preference"
         ]
       }
     }

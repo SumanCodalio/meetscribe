@@ -3,6 +3,7 @@
 require "simplecov"
 
 ENV["RAILS_ENV"] ||= "test"
+ENV["RHINO_APP_URL"] ||= "localhost:3000"
 require_relative "../config/environment"
 require "rails/test_help"
 
@@ -44,6 +45,10 @@ module ActiveSupport
 
     # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
     fixtures :all
+
+    setup do
+      Rails.application.routes.default_url_options[:host] = "localhost:3000"
+    end
 
     # Add more helper methods to be used by all tests here...
     include FactoryBot::Syntax::Methods

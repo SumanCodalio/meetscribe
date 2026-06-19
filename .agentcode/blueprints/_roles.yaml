@@ -1,0 +1,7 @@
+roles:
+  admin:
+    name: Admin
+    description: "Centralized control over user access, roles, permissions, and data retention policies."
+  member:
+    name: Member
+    description: "Standard authenticated user who can schedule meetings, view transcripts, edit summaries, and track action items."
